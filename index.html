@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart - Modern E-Commerce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 antialiased flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="showHome()">
+                <i class="fa-solid fa-store text-indigo-600 text-2xl"></i>
+                <span class="font-bold text-xl tracking-tight">LuxeCart</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCart()" class="relative bg-indigo-50 p-2 rounded-full text-indigo-600 hover:bg-indigo-100 transition">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-6 w-full">
+        
+        <!-- HOME VIEW -->
+        <div id="home-view">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-3xl p-8 md:p-12 text-white mb-10 shadow-xl flex flex-col md:flex-row items-center justify-between">
+                <div class="max-w-xl mb-6 md:mb-0">
+                    <span class="bg-indigo-500/50 text-indigo-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">New Season Collection</span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold mt-3 mb-3 leading-tight">Discover Modern Essentials</h1>
+                    <p class="text-indigo-100 text-base md:text-lg mb-6">Shop the latest tech, apparel, and lifestyle items with premium quality and fast shipping.</p>
+                    <button onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})" class="bg-white text-indigo-600 font-bold px-6 py-3 rounded-xl shadow-lg hover:bg-indigo-50 transition">Explore Collection</button>
+                </div>
+                <div class="hidden md:block w-72 h-72 bg-white/10 rounded-2xl backdrop-blur-md p-4 border border-white/20 shadow-inner">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80" alt="Featured Tech" class="w-full h-full object-cover rounded-xl shadow-md">
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div id="shop" class="flex items-center space-x-2 overflow-x-auto pb-4 mb-6 scrollbar-none">
+                <button onclick="filterProducts('all')" class="category-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-indigo-600 text-white whitespace-nowrap shadow-md transition">All Products</button>
+                <button onclick="filterProducts('Electronics')" class="category-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-gray-600 hover:bg-gray-100 whitespace-nowrap border border-gray-200 transition">Electronics</button>
+                <button onclick="filterProducts('Apparel')" class="category-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-gray-600 hover:bg-gray-100 whitespace-nowrap border border-gray-200 transition">Apparel</button>
+                <button onclick="filterProducts('Lifestyle')" class="category-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-gray-600 hover:bg-gray-100 whitespace-nowrap border border-gray-200 transition">Lifestyle</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAIL VIEW -->
+        <div id="detail-view" class="hidden">
+            <button onclick="showHome()" class="mb-6 flex items-center space-x-2 text-indigo-600 font-semibold text-sm hover:underline">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Products</span>
+            </button>
+            <div id="product-detail-content" class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Slide-over Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/50 transition-opacity" onclick="toggleCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-xl flex flex-col">
+                <div class="p-4 border-b flex items-center justify-between">
+                    <h2 class="text-lg font-bold">Your Shopping Bag</h2>
+                    <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="cart-items" class="flex-grow overflow-y-auto p-4 space-y-4">
+                    <!-- Cart items injected here -->
+                </div>
+                <div class="p-4 border-t bg-gray-50">
+                    <div class="flex justify-between mb-4 text-base font-semibold">
+                        <span>Subtotal:</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold shadow hover:bg-indigo-700 transition">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chat Support Widget -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <button id="chat-toggle-btn" onclick="toggleChatWindow()" class="bg-indigo-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:bg-indigo-700 transition">
+            <i class="fa-solid fa-comments"></i>
+        </button>
+        
+        <!-- Chat Box Window -->
+        <div id="chat-window" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden transition-all">
+            <div class="bg-indigo-600 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="font-semibold text-sm">LuxeBot Smart Assistant</span>
+                </div>
+                <button onclick="toggleChatWindow()" class="text-indigo-200 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="chat-messages" class="p-4 h-80 overflow-y-auto space-y-3 bg-gray-50 text-sm">
+                <div class="flex items-start space-x-2">
+                    <div class="bg-indigo-100 text-indigo-700 rounded-full w-7 h-7 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
+                    <div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-100 max-w-[85%] text-gray-700">
+                        Hello! 👋 I am your intelligent store assistant. Ask me anything about our specifications, pricing, compatibility, or recommendations across our full product range!
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 bg-white border-t flex items-center space-x-2">
+                <input type="text" id="chat-input" placeholder="Ask about any product or specs..." class="flex-grow border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-indigo-500" onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendChatMessage()" class="bg-indigo-600 text-white w-9 h-9 rounded-full flex items-center justify-center hover:bg-indigo-700 transition shrink-0">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-6 text-center text-xs text-gray-500 mt-auto">
+        &copy; 2026 LuxeCart Demo. Optimized for Mobile & Desktop.
+    </footer>
+
+
+    <!-- Core Logic Script -->
+    <script>
+        const products = [
+            { 
+                id: 1, 
+                name: "Wireless Noise-Canceling Headphones", 
+                price: 299.00, 
+                category: "Electronics", 
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+                description: "Experience pristine studio sound with industry-leading hybrid active noise cancellation, 40-hour battery performance, and ultra-soft memory foam earcups.",
+                specs: "Bluetooth 5.3, 40h Battery, ANC Technology, USB-C Fast Charging"
+            },
+            { 
+                id: 2, 
+                name: "Minimalist Classic Watch", 
+                price: 149.50, 
+                category: "Lifestyle", 
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80",
+                description: "A masterclass in sleek, understated horology. Features a genuine Italian leather strap, scratch-resistant sapphire crystal glass, and reliable Japanese movement.",
+                specs: "38mm Case, Genuine Leather, 3ATM Water Resistant, Japanese Quartz"
+            },
+            { 
+                id: 3, 
+                name: "Performance Running Shoes", 
+                price: 120.00, 
+                category: "Apparel", 
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80",
+                description: "Engineered for explosive energy return and long-distance durability. Breathable mesh upper keeps your feet cool while responsive foam cushions every step.",
+                specs: "High-traction rubber outsole, Engineered mesh, Lightweight responsive foam"
+            },
+            { 
+                id: 4, 
+                name: "Ergonomic Smart Tumbler", 
+                price: 45.00, 
+                category: "Lifestyle", 
+                image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&auto=format&fit=crop&q=80",
+                description: "Keeps your beverages piping hot for 12 hours or ice-cold for 24 hours. Features a built-in touch LED display showing accurate internal liquid temperature.",
+                specs: "Double-wall vacuum stainless steel, Touch LED display, 500ml capacity"
+            },
+            { 
+                id: 5, 
+                name: "Ultra-HD 4K Action Camera", 
+                price: 349.00, 
+                category: "Electronics", 
+                image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop&q=80",
+                description: "Capture your wildest adventures in stunning 4K resolution. Rock-steady electronic image stabilization ensures buttery-smooth footage no matter the terrain.",
+                specs: "4K/60fps Video, 20MP Photos, Waterproof down to 10m without housing, Touch screen"
+            },
+            { 
+                id: 6, 
+                name: "Designer Leather Backpack", 
+                price: 189.00, 
+                category: "Apparel", 
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80",
+                description: "Crafted from full-grain vegetable-tanned leather. Features a dedicated padded compartment for up to a 16-inch laptop and smart organizational pockets.",
+                specs: "Full-grain leather, 16-inch laptop sleeve, Anti-theft hidden pocket, Water-repellent"
+            },
+            { 
+                id: 7, 
+                name: "Mechanical RGB Gaming Keyboard", 
+                price: 110.00, 
+                category: "Electronics", 
+                image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=80",
+                description: "Precision-engineered mechanical switches paired with customizable per-key RGB backlighting and aircraft-grade aluminum frame construction.",
+                specs: "Hot-swappable switches, Per-key RGB, Wired/Wireless dual mode, N-Key rollover"
+            },
+            { 
+                id: 8, 
+                name: "Aromatherapy Ceramic Diffuser", 
+                price: 55.00, 
+                category: "Lifestyle", 
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop&q=80",
+                description: "Transform your living space into a tranquil sanctuary. Quiet ultrasonic technology vaporizes essential oils while casting soft ambient mood lighting.",
+                specs: "Ultrasonic mist technology, Auto shut-off safety feature, 300ml reservoir"
+            }
+        ];
+
+        let cart = [];
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            
+            filtered.forEach(product => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between hover:shadow-md transition group">
+                        <div class="cursor-pointer" onclick="showProductDetail(${product.id})">
+                            <div class="w-full h-48 overflow-hidden bg-gray-100">
+                                <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="p-4">
+                                <span class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">${product.category}</span>
+                                <h3 class="font-semibold text-sm md:text-base text-gray-800 line-clamp-1 mt-1 group-hover:text-indigo-600 transition">${product.name}</h3>
+                                <div class="font-bold text-gray-900 mt-2 text-base">$${product.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0 flex gap-2">
+                            <button onclick="showProductDetail(${product.id})" class="flex-1 bg-gray-100 text-gray-700 py-2.5 rounded-xl text-xs font-semibold hover:bg-gray-200 transition">View</button>
+                            <button onclick="addToCart(${product.id})" class="flex-1 bg-indigo-600 text-white py-2.5 rounded-xl text-xs font-semibold hover:bg-indigo-700 transition flex items-center justify-center space-x-1 shadow-sm">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.className = "category-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-gray-600 hover:bg-gray-100 whitespace-nowrap border border-gray-200 transition";
+            });
+            event.target.className = "category-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-indigo-600 text-white whitespace-nowrap shadow-md transition";
+            renderProducts(category);
+        }
+
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const content = document.getElementById('product-detail-content');
+            content.innerHTML = `
+                <div class="w-full h-80 md:h-[450px] rounded-2xl overflow-hidden shadow-inner bg-gray-100">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-center">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">${product.category}</span>
+                    <h1 class="text-2xl md:text-4xl font-extrabold text-gray-900 mb-3">${product.name}</h1>
+                    <div class="text-2xl md:text-3xl font-bold text-indigo-600 mb-4">$${product.price.toFixed(2)}</div>
+                    <p class="text-gray-600 text-sm md:text-base mb-6 leading-relaxed">${product.description}</p>
+                    <div class="bg-gray-50 border border-gray-100 rounded-xl p-4 mb-6">
+                        <h4 class="text-xs font-bold uppercase tracking-wide text-gray-500 mb-1">Key Specifications</h4>
+                        <p class="text-sm font-medium text-gray-800">${product.specs}</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="addToCart(${product.id})" class="flex-grow bg-indigo-600 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg hover:bg-indigo-700 transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Add to Bag</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showHome() {
+            document.getElementById('detail-view').classList.add('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalContainer = document.getElementById('cart-total');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (totalCount > 0) {
+                badge.innerText = totalCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `<p class="text-gray-500 text-center py-8 text-sm">Your bag is empty.</p>`;
+                totalContainer.innerText = "$0.00";
+                return;
+            }
+
+            itemsContainer.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                itemsContainer.innerHTML += `
+                    <div class="flex items-center justify-between bg-gray-50 p-3 rounded-2xl">
+                        <img src="${item.image}" class="w-14 h-14 object-cover rounded-xl shadow-xs">
+                        <div class="ml-3 flex-grow">
+                            <h4 class="text-xs font-semibold text-gray-800 line-clamp-1">${item.name}</h4>
+                            <div class="text-xs text-gray-500 mt-0.5">$${item.price.toFixed(2)} × ${item.quantity}</div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-rose-500 p-2"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                `;
+            });
+
+            totalContainer.innerText = `$${subtotal.toFixed(2)}`;
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert("Demo Checkout successful! Thank you for your order.");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Smart E-Commerce Chat Support Logic
+        function toggleChatWindow() {
+            const window = document.getElementById('chat-window');
+            window.classList.toggle('hidden');
+        }
+
+        function handleChatKeyPress(e) {
+            if (e.key === 'Enter') sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messages = document.getElementById('chat-messages');
+            
+            messages.innerHTML += `
+                <div class="flex items-start justify-end space-x-2">
+                    <div class="bg-indigo-600 text-white p-3 rounded-2xl shadow-xs max-w-[85%] text-gray-100">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            // Intelligent Rule-Based Context Engine matching all products
+            setTimeout(() => {
+                let botReply = "I can help you with specifications, pricing, or recommendations for any of our items! Try asking about our headphones, cameras, bags, or other electronics.";
+                const lower = text.toLowerCase();
+                
+                const matchedProduct = products.find(p => lower.includes(p.name.toLowerCase().split(' ')[0]) || lower.includes(p.name.toLowerCase().split(' ')[1]));
+
+                if (matchedProduct) {
+                    botReply = `**${matchedProduct.name}** is priced at **$${matchedProduct.price.toFixed(2)}** under our *${matchedProduct.category}* category. Details: ${matchedProduct.description} Specs: ${matchedProduct.specs}.`;
+                } else if (lower.includes('shipping') || lower.includes('delivery')) {
+                    botReply = "We offer standard 2-3 business day worldwide shipping. Express options are available at checkout!";
+                } else if (lower.includes('return') || lower.includes('refund')) {
+                    botReply = "We have a hassle-free 30-day return policy on all products in their original condition.";
+                } else if (lower.includes('discount') || lower.includes('coupon') || lower.includes('code')) {
+                    botReply = "You can use the promo code **WELCOME10** at checkout to receive 10% off your first order!";
+                } else if (lower.includes('cheap') || lower.includes('budget')) {
+                    botReply = `Our most affordable item is the **${products.reduce((min, p) => p.price < min.price ? p : min).name}** at just $${products.reduce((min, p) => p.price < min.price ? p : min).price.toFixed(2)}!`;
+                } else if (lower.includes('best') || lower.includes('recommend')) {
+                    botReply = "Our customer favorites right now are the **Wireless Noise-Canceling Headphones** for tech enthusiasts and the **Designer Leather Backpack** for daily travel!";
+                }
+
+                messages.innerHTML += `
+                    <div class="flex items-start space-x-2">
+                        <div class="bg-indigo-100 text-indigo-700 rounded-full w-7 h-7 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
+                        <div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-100 max-w-[85%] text-gray-700 leading-relaxed">
+                            ${botReply}
+                        </div>
+                    </div>
+                `;
+                messages.scrollTop = messages.scrollHeight;
+            }, 600);
+        }
+
+        // Initialize Store
+        renderProducts();
+    </script>
+</body>
+</html>
