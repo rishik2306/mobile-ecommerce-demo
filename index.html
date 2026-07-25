@@ -40,11 +40,11 @@
                 <div class="max-w-xl mb-6 md:mb-0 z-10">
                     <span class="bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Spring Collection</span>
                     <h1 class="text-3xl md:text-5xl font-extrabold mt-3 mb-3 leading-tight">Engineered for Modern Living</h1>
-                    <p class="text-indigo-100 text-base mb-6 leading-relaxed">Explore 30+ curated products with custom options and AI assistance.</p>
+                    <p class="text-indigo-100 text-base mb-6 leading-relaxed">Explore 30+ curated products with dynamic colorway images and AI assistance.</p>
                     <button onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})" class="bg-white text-indigo-900 font-bold px-6 py-3 rounded-xl shadow-lg hover:bg-indigo-50 transition">Browse Catalog</button>
                 </div>
                 <div class="hidden md:block w-72 h-72 bg-white/10 rounded-2xl backdrop-blur-md p-4 border border-white/20 shadow-inner z-10">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80" alt="Featured" class="w-full h-full object-cover rounded-xl shadow-md">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Featured" class="w-full h-full object-cover rounded-xl shadow-md">
                 </div>
             </div>
 
@@ -132,12 +132,12 @@
                 <div class="flex items-start space-x-2">
                     <div class="bg-indigo-100 text-indigo-700 rounded-full w-7 h-7 flex items-center justify-center shrink-0 font-bold text-xs">AI</div>
                     <div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-100 max-w-[85%] text-gray-700 leading-relaxed">
-                        Hello! 👋 I can search our 30+ products, give you direct buy links, or check variants. What are you looking for?
+                        Hello! 👋 Search our products by keywords (like shoes, sweater, watch), select colors for live image updates, or ask for links!
                     </div>
                 </div>
             </div>
             <div class="p-3 bg-white border-t flex items-center space-x-2">
-                <input type="text" id="chat-input" placeholder="Search items, ask for links..." class="flex-grow border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-indigo-500" onkeypress="handleChatKeyPress(event)">
+                <input type="text" id="chat-input" placeholder="Search shoes, sweater, etc..." class="flex-grow border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-indigo-500" onkeypress="handleChatKeyPress(event)">
                 <button onclick="sendChatMessage()" class="bg-indigo-600 text-white w-9 h-9 rounded-full flex items-center justify-center hover:bg-indigo-700 transition shrink-0">
                     <i class="fa-solid fa-paper-plane text-xs"></i>
                 </button>
@@ -151,39 +151,39 @@
 
     <script>
         const products = [
-            { id: 1, name: "Wireless Noise-Canceling Headphones", price: 299.00, category: "Electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80", description: "Studio-grade sound quality with hybrid active noise cancellation.", specs: "Bluetooth 5.3, 40h Battery, ANC", colors: ["Midnight Black", "Silver Frost", "Rose Gold"], sizes: ["Standard"], variants: ["Standard Edition", "Pro Bundle"] },
-            { id: 2, name: "Minimalist Classic Watch", price: 149.50, category: "Lifestyle", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80", description: "Sleek horology featuring genuine Italian leather strap.", specs: "38mm Case, Water Resistant, Quartz", colors: ["Black/Tan", "Silver/Brown"], sizes: ["36mm", "40mm"], variants: ["Leather", "Mesh Steel"] },
-            { id: 3, name: "Performance Running Shoes", price: 120.00, category: "Apparel", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80", description: "Engineered for explosive energy return and long-distance durability.", specs: "Mesh Upper, Cushioning", colors: ["Crimson Red", "Neon Yellow"], sizes: ["US 8", "US 9", "US 10"], variants: ["Standard", "Wide Fit"] },
-            { id: 4, name: "Ergonomic Smart Tumbler", price: 45.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&auto=format&fit=crop&q=80", description: "Keeps beverages hot or cold with a touch LED display.", specs: "Double-wall steel, 500ml", colors: ["Matte Black", "Ocean Blue"], sizes: ["500ml", "750ml"], variants: ["Standard Lid", "Straw Lid"] },
-            { id: 5, name: "Ultra-HD 4K Action Camera", price: 349.00, category: "Electronics", image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&auto=format&fit=crop&q=80", description: "Capture adventures in 4K/60fps with image stabilization.", specs: "4K Video, 20MP Photos, Waterproof", colors: ["Action Black", "Graphite"], sizes: ["Standard"], variants: ["Solo", "Creator Kit"] },
-            { id: 6, name: "Designer Leather Backpack", price: 189.00, category: "Apparel", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80", description: "Crafted from full-grain leather with a 16-inch laptop pocket.", specs: "Full-grain leather, Water-repellent", colors: ["Espresso", "Vintage Tan"], sizes: ["20L", "28L"], variants: ["Standard", "RFID Protected"] },
-            { id: 7, name: "Mechanical RGB Keyboard", price: 110.00, category: "Electronics", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=80", description: "Precision mechanical switches with customizable RGB backlighting.", specs: "Hot-swappable, Wireless", colors: ["Ghost White", "Carbon Black"], sizes: ["TKL", "Full Size"], variants: ["Linear Red", "Tactile Brown"] },
-            { id: 8, name: "Aromatherapy Ceramic Diffuser", price: 55.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&auto=format&fit=crop&q=80", description: "Quiet ultrasonic technology vaporizes oils with ambient lighting.", specs: "300ml reservoir, Auto shut-off", colors: ["Pure White", "Terracotta"], sizes: ["Standard"], variants: ["Diffuser Only", "Oil Bundle"] },
-            { id: 9, name: "Wireless Charging Pad Duo", price: 69.00, category: "Electronics", image: "https://images.unsplash.com/photo-1622445275576-7743d570fb56?w=600&auto=format&fit=crop&q=80", description: "Simultaneously charge your phone and wireless earbuds.", specs: "Qi-certified, 15W Fast Charge", colors: ["Charcoal", "Chalk White"], sizes: ["Standard"], variants: ["Dual Pad", "Triple Station"] },
-            { id: 10, name: "Merino Wool Sweater", price: 95.00, category: "Apparel", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&auto=format&fit=crop&q=80", description: "Luxuriously soft, temperature-regulating extrafine wool.", specs: "100% Merino Wool", colors: ["Charcoal", "Navy Blue"], sizes: ["Small", "Medium", "Large"], variants: ["Standard", "Slim Fit"] },
-            { id: 11, name: "Polarized Aviator Sunglasses", price: 135.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=80", description: "Classic metal frames with glare-reducing polarized lenses.", specs: "Anti-reflective coating", colors: ["Gold/Green", "Silver/Smoke"], sizes: ["58mm", "62mm"], variants: ["Standard Case", "Hard Case"] },
-            { id: 12, name: "Smart Fitness Watch Band", price: 30.00, category: "Electronics", image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&auto=format&fit=crop&q=80", description: "Flexible, sweat-resistant fluoroelastomer band.", specs: "Skin-friendly closure", colors: ["Midnight", "Starlight"], sizes: ["38/40mm", "42/44mm"], variants: ["Pin", "Magnetic"] },
-            { id: 13, name: "Stainless Steel French Press", price: 40.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=80", description: "Double-wall insulated coffee maker keeps brews hot.", specs: "1L Capacity, Steel filter", colors: ["Brushed Steel", "Matte Black"], sizes: ["800ml", "1000ml"], variants: ["Press Only", "With Mug"] },
-            { id: 14, name: "Canvas Travel Duffle", price: 160.00, category: "Apparel", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80", description: "Heavy-duty waxed canvas bag for overhead bins.", specs: "Waxed canvas, Leather trim", colors: ["Khaki", "Forest Green"], sizes: ["40L", "55L"], variants: ["Standard", "With Shoe Pouch"] },
-            { id: 15, name: "Compact Bluetooth Speaker", price: 89.00, category: "Electronics", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&auto=format&fit=crop&q=80", description: "Pocket-sized speaker with 360-degree sound.", specs: "IP67 Waterproof, 12h Play", colors: ["Red", "Black", "Blue"], sizes: ["Standard"], variants: ["Solo", "Stereo Pair"] }
+            { id: 1, name: "Wireless Noise-Canceling Headphones", price: 299.00, category: "Electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80", colorImages: { "Midnight Black": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80", "Silver Frost": "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=600&q=80", "Rose Gold": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80" }, description: "Studio-grade sound quality with hybrid active noise cancellation.", specs: "Bluetooth 5.3, 40h Battery, ANC", colors: ["Midnight Black", "Silver Frost", "Rose Gold"], sizes: ["Standard"], variants: ["Standard Edition", "Pro Bundle"] },
+            { id: 2, name: "Minimalist Classic Watch", price: 149.50, category: "Lifestyle", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80", colorImages: { "Black/Tan": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80", "Silver/Brown": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80" }, description: "Sleek horology featuring genuine Italian leather strap.", specs: "38mm Case, Water Resistant, Quartz", colors: ["Black/Tan", "Silver/Brown"], sizes: ["36mm", "40mm"], variants: ["Leather", "Mesh Steel"] },
+            { id: 3, name: "Performance Running Shoes", price: 120.00, category: "Apparel", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80", colorImages: { "Crimson Red": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80", "Neon Yellow": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80" }, description: "Engineered for explosive energy return and long-distance durability.", specs: "Mesh Upper, Cushioning", colors: ["Crimson Red", "Neon Yellow"], sizes: ["US 8", "US 9", "US 10"], variants: ["Standard", "Wide Fit"] },
+            { id: 4, name: "Ergonomic Smart Tumbler", price: 45.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80", colorImages: { "Matte Black": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80", "Ocean Blue": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80" }, description: "Keeps beverages hot or cold with a touch LED display.", specs: "Double-wall steel, 500ml", colors: ["Matte Black", "Ocean Blue"], sizes: ["500ml", "750ml"], variants: ["Standard Lid", "Straw Lid"] },
+            { id: 5, name: "Ultra-HD 4K Action Camera", price: 349.00, category: "Electronics", image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80", colorImages: { "Action Black": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80", "Graphite": "https://images.unsplash.com/photo-1508873696983-2df5c920ac3c?auto=format&fit=crop&w=600&q=80" }, description: "Capture adventures in 4K/60fps with image stabilization.", specs: "4K Video, 20MP Photos, Waterproof", colors: ["Action Black", "Graphite"], sizes: ["Standard"], variants: ["Solo", "Creator Kit"] },
+            { id: 6, name: "Designer Leather Backpack", price: 189.00, category: "Apparel", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80", colorImages: { "Espresso": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80", "Vintage Tan": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80" }, description: "Crafted from full-grain leather with a 16-inch laptop pocket.", specs: "Full-grain leather, Water-repellent", colors: ["Espresso", "Vintage Tan"], sizes: ["20L", "28L"], variants: ["Standard", "RFID Protected"] },
+            { id: 7, name: "Mechanical RGB Keyboard", price: 110.00, category: "Electronics", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80", colorImages: { "Ghost White": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80", "Carbon Black": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80" }, description: "Precision mechanical switches with customizable RGB backlighting.", specs: "Hot-swappable, Wireless", colors: ["Ghost White", "Carbon Black"], sizes: ["TKL", "Full Size"], variants: ["Linear Red", "Tactile Brown"] },
+            { id: 8, name: "Aromatherapy Ceramic Diffuser", price: 55.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80", colorImages: { "Pure White": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80", "Terracotta": "https://images.unsplash.com/photo-1617806118233-18e1c0c29188?auto=format&fit=crop&w=600&q=80" }, description: "Quiet ultrasonic technology vaporizes oils with ambient lighting.", specs: "300ml reservoir, Auto shut-off", colors: ["Pure White", "Terracotta"], sizes: ["Standard"], variants: ["Diffuser Only", "Oil Bundle"] },
+            { id: 9, name: "Wireless Charging Pad Duo", price: 69.00, category: "Electronics", image: "https://images.unsplash.com/photo-1622445275576-7743d570fb56?auto=format&fit=crop&w=600&q=80", colorImages: { "Charcoal": "https://images.unsplash.com/photo-1622445275576-7743d570fb56?auto=format&fit=crop&w=600&q=80", "Chalk White": "https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=600&q=80" }, description: "Simultaneously charge your phone and wireless earbuds.", specs: "Qi-certified, 15W Fast Charge", colors: ["Charcoal", "Chalk White"], sizes: ["Standard"], variants: ["Dual Pad", "Triple Station"] },
+            { id: 10, name: "Merino Wool Sweater", price: 95.00, category: "Apparel", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80", colorImages: { "Charcoal": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80", "Navy Blue": "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" }, description: "Luxuriously soft, temperature-regulating extrafine wool.", specs: "100% Merino Wool", colors: ["Charcoal", "Navy Blue"], sizes: ["Small", "Medium", "Large"], variants: ["Standard", "Slim Fit"] },
+            { id: 11, name: "Polarized Aviator Sunglasses", price: 135.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80", colorImages: { "Gold/Green": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80", "Silver/Smoke": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80" }, description: "Classic metal frames with glare-reducing polarized lenses.", specs: "Anti-reflective coating", colors: ["Gold/Green", "Silver/Smoke"], sizes: ["58mm", "62mm"], variants: ["Standard Case", "Hard Case"] },
+            { id: 12, name: "Smart Fitness Watch Band", price: 30.00, category: "Electronics", image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80", colorImages: { "Midnight": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80", "Starlight": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80" }, description: "Flexible, sweat-resistant fluoroelastomer band.", specs: "Skin-friendly closure", colors: ["Midnight", "Starlight"], sizes: ["38/40mm", "42/44mm"], variants: ["Pin", "Magnetic"] },
+            { id: 13, name: "Stainless Steel French Press", price: 40.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80", colorImages: { "Brushed Steel": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80", "Matte Black": "https://images.unsplash.com/photo-1517668808822-9402f2db04b3?auto=format&fit=crop&w=600&q=80" }, description: "Double-wall insulated coffee maker keeps brews hot.", specs: "1L Capacity, Steel filter", colors: ["Brushed Steel", "Matte Black"], sizes: ["800ml", "1000ml"], variants: ["Press Only", "With Mug"] },
+            { id: 14, name: "Canvas Travel Duffle", price: 160.00, category: "Apparel", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80", colorImages: { "Khaki": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80", "Forest Green": "https://images.unsplash.com/photo-1546938576-6e6a64f3175d?auto=format&fit=crop&w=600&q=80" }, description: "Heavy-duty waxed canvas bag for overhead bins.", specs: "Waxed canvas, Leather trim", colors: ["Khaki", "Forest Green"], sizes: ["40L", "55L"], variants: ["Standard", "With Shoe Pouch"] },
+            { id: 15, name: "Compact Bluetooth Speaker", price: 89.00, category: "Electronics", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80", colorImages: { "Red": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80", "Black": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80" }, description: "Pocket-sized speaker with 360-degree sound.", specs: "IP67 Waterproof, 12h Play", colors: ["Red", "Black"], sizes: ["Standard"], variants: ["Solo", "Stereo Pair"] }
         ];
 
                 const additionalProducts = [
-            { id: 16, name: "Cashmere Blend Scarf", price: 75.00, category: "Apparel", image: "https://images.unsplash.com/photo-1601924994987-69de26d95137?w=600&auto=format&fit=crop&q=80", description: "Supremely warm and buttery-soft scarf.", specs: "Cashmere blend", colors: ["Camel", "Charcoal"], sizes: ["One Size"], variants: ["Standard"] },
-            { id: 17, name: "Adjustable Desk Lamp", price: 65.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1534349762230-e0cadf39f5d4?w=600&auto=format&fit=crop&q=80", description: "Modern LED desk light with charging port.", specs: "5 Color modes, Dimmer", colors: ["White", "Grey"], sizes: ["Standard"], variants: ["Standard", "Wireless Base"] },
-            { id: 18, name: "Ergonomic Office Mouse", price: 79.00, category: "Electronics", image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600&auto=format&fit=crop&q=80", description: "Sculpted wireless mouse for support.", specs: "Darkfield sensor", colors: ["Graphite", "Grey"], sizes: ["Standard", "Compact"], variants: ["Receiver", "Bluetooth"] },
-            { id: 19, name: "Organic Cotton Hoodie", price: 85.00, category: "Apparel", image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&auto=format&fit=crop&q=80", description: "Heavyweight organic cotton fleece hoodie.", specs: "450gsm Cotton", colors: ["Black", "Grey", "Olive"], sizes: ["S", "M", "L", "XL"], variants: ["Hoodie", "Zip-Up"] },
-            { id: 20, name: "Insulated Lunch Bento Box", price: 35.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&auto=format&fit=crop&q=80", description: "Leak-proof container with cutlery set.", specs: "BPA-free, Microwave safe", colors: ["Mint", "Charcoal"], sizes: ["1200ml", "1500ml"], variants: ["Standard", "Bag Combo"] },
-            { id: 21, name: "Vertical Laptop Stand", price: 45.00, category: "Electronics", image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&auto=format&fit=crop&q=80", description: "Space-saving aluminum vertical dock.", specs: "Adjustable width", colors: ["Silver", "Gray", "Black"], sizes: ["Single", "Dual"], variants: ["Standard", "Knob"] },
-            { id: 22, name: "Suede Chelsea Boots", price: 195.00, category: "Apparel", image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=600&auto=format&fit=crop&q=80", description: "Handcrafted water-resistant suede boots.", specs: "Cowhide suede", colors: ["Taupe", "Brown", "Sand"], sizes: ["8", "9", "10", "11"], variants: ["Standard", "Treated"] },
-            { id: 23, name: "Minimalist Wall Clock", price: 50.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600&auto=format&fit=crop&q=80", description: "Silent sweep quartz movement wall clock.", specs: "Silent quartz", colors: ["Black", "White/Wood"], sizes: ["12-inch", "16-inch"], variants: ["Standard"] },
-            { id: 24, name: "USB-C Multi-Port Hub", price: 65.00, category: "Electronics", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&auto=format&fit=crop&q=80", description: "7-in-1 adapter with 4K HDMI & PD.", specs: "Aluminum body", colors: ["Gray", "Silver"], sizes: ["Standard"], variants: ["7-in-1", "11-in-1"] },
-            { id: 25, name: "Waterproof Rain Jacket", price: 140.00, category: "Apparel", image: "https://images.unsplash.com/photo-1548883354-7622d03aca27?w=600&auto=format&fit=crop&q=80", description: "Seam-sealed shell with ventilation.", specs: "10K Waterproof", colors: ["Olive", "Navy", "Yellow"], sizes: ["S", "M", "L", "XL"], variants: ["Standard", "Packable"] },
-            { id: 26, name: "Glass Tea Pitcher", price: 48.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80", description: "Borosilicate glass with steel infuser.", specs: "1.2L Capacity", colors: ["Clear"], sizes: ["1200ml"], variants: ["Standard", "With Cups"] },
-            { id: 27, name: "Smart LED Light Strips", price: 39.00, category: "Electronics", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80", description: "Voice-controlled RGBIC lighting strip.", specs: "App controlled", colors: ["RGB"], sizes: ["5M", "10M"], variants: ["Standard", "Music Sync"] },
-            { id: 28, name: "Tailored Chino Pants", price: 80.00, category: "Apparel", image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&auto=format&fit=crop&q=80", description: "Stretch cotton twill smart chinos.", specs: "98% Cotton", colors: ["Khaki", "Navy", "Olive"], sizes: ["30W", "32W", "34W"], variants: ["Slim", "Straight"] },
-            { id: 29, name: "Leather Valet Tray", price: 35.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&auto=format&fit=crop&q=80", description: "Snap-corner catchall tray organizer.", specs: "Collapsible corners", colors: ["Tan", "Brown", "Black"], sizes: ["Standard"], variants: ["Standard"] },
-            { id: 30, name: "Portable Power Bank 20k", price: 75.00, category: "Electronics", image: "https://images.unsplash.com/photo-1609592424104-93d39999812a?w=600&auto=format&fit=crop&q=80", description: "High-capacity dual USB-C fast charger.", specs: "20,000mAh, 65W PD", colors: ["Black", "Silver"], sizes: ["Standard"], variants: ["Standard", "Built-in Cables"] }
+            { id: 16, name: "Cashmere Blend Scarf", price: 75.00, category: "Apparel", image: "https://images.unsplash.com/photo-1601924994987-69de26d95137?auto=format&fit=crop&w=600&q=80", colorImages: { "Camel": "https://images.unsplash.com/photo-1601924994987-69de26d95137?auto=format&fit=crop&w=600&q=80", "Charcoal": "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=600&q=80" }, description: "Supremely warm and buttery-soft scarf.", specs: "Cashmere blend", colors: ["Camel", "Charcoal"], sizes: ["One Size"], variants: ["Standard"] },
+            { id: 17, name: "Adjustable Desk Lamp", price: 65.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1534349762230-e0cadf39f5d4?auto=format&fit=crop&w=600&q=80", colorImages: { "White": "https://images.unsplash.com/photo-1534349762230-e0cadf39f5d4?auto=format&fit=crop&w=600&q=80", "Grey": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80" }, description: "Modern LED desk light with charging port.", specs: "5 Color modes, Dimmer", colors: ["White", "Grey"], sizes: ["Standard"], variants: ["Standard", "Wireless Base"] },
+            { id: 18, name: "Ergonomic Office Mouse", price: 79.00, category: "Electronics", image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80", colorImages: { "Graphite": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80", "Grey": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80" }, description: "Sculpted wireless mouse for support.", specs: "Darkfield sensor", colors: ["Graphite", "Grey"], sizes: ["Standard", "Compact"], variants: ["Receiver", "Bluetooth"] },
+            { id: 19, name: "Organic Cotton Hoodie", price: 85.00, category: "Apparel", image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80", colorImages: { "Black": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80", "Grey": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" }, description: "Heavyweight organic cotton fleece hoodie.", specs: "450gsm Cotton", colors: ["Black", "Grey"], sizes: ["S", "M", "L", "XL"], variants: ["Hoodie", "Zip-Up"] },
+            { id: 20, name: "Insulated Lunch Bento Box", price: 35.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80", colorImages: { "Mint": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80", "Charcoal": "https://images.unsplash.com/photo-1543353071-10c8ba85a904?auto=format&fit=crop&w=600&q=80" }, description: "Leak-proof container with cutlery set.", specs: "BPA-free, Microwave safe", colors: ["Mint", "Charcoal"], sizes: ["1200ml", "1500ml"], variants: ["Standard", "Bag Combo"] },
+            { id: 21, name: "Vertical Laptop Stand", price: 45.00, category: "Electronics", image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80", colorImages: { "Silver": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80", "Gray": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80" }, description: "Space-saving aluminum vertical dock.", specs: "Adjustable width", colors: ["Silver", "Gray"], sizes: ["Single", "Dual"], variants: ["Standard", "Knob"] },
+            { id: 22, name: "Suede Chelsea Boots", price: 195.00, category: "Apparel", image: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=600&q=80", colorImages: { "Taupe": "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=600&q=80", "Brown": "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=600&q=80" }, description: "Handcrafted water-resistant suede boots.", specs: "Cowhide suede", colors: ["Taupe", "Brown"], sizes: ["8", "9", "10", "11"], variants: ["Standard", "Treated"] },
+            { id: 23, name: "Minimalist Wall Clock", price: 50.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=600&q=80", colorImages: { "Black": "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=600&q=80", "Wood": "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=600&q=80" }, description: "Silent sweep quartz movement wall clock.", specs: "Silent quartz", colors: ["Black", "Wood"], sizes: ["12-inch", "16-inch"], variants: ["Standard"] },
+            { id: 24, name: "USB-C Multi-Port Hub", price: 65.00, category: "Electronics", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80", colorImages: { "Gray": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80", "Silver": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80" }, description: "7-in-1 adapter with 4K HDMI & PD.", specs: "Aluminum body", colors: ["Gray", "Silver"], sizes: ["Standard"], variants: ["7-in-1", "11-in-1"] },
+            { id: 25, name: "Waterproof Rain Jacket", price: 140.00, category: "Apparel", image: "https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=600&q=80", colorImages: { "Olive": "https://images.unsplash.com/photo-1548883354-7622d03aca27?auto=format&fit=crop&w=600&q=80", "Navy": "https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?auto=format&fit=crop&w=600&q=80" }, description: "Seam-sealed shell with ventilation.", specs: "10K Waterproof", colors: ["Olive", "Navy"], sizes: ["S", "M", "L", "XL"], variants: ["Standard", "Packable"] },
+            { id: 26, name: "Glass Tea Pitcher", price: 48.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80", colorImages: { "Clear": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80" }, description: "Borosilicate glass with steel infuser.", specs: "1.2L Capacity", colors: ["Clear"], sizes: ["1200ml"], variants: ["Standard", "With Cups"] },
+            { id: 27, name: "Smart LED Light Strips", price: 39.00, category: "Electronics", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80", colorImages: { "RGB": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" }, description: "Voice-controlled RGBIC lighting strip.", specs: "App controlled", colors: ["RGB"], sizes: ["5M", "10M"], variants: ["Standard", "Music Sync"] },
+            { id: 28, name: "Tailored Chino Pants", price: 80.00, category: "Apparel", image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80", colorImages: { "Khaki": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80", "Navy": "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=600&q=80" }, description: "Stretch cotton twill smart chinos.", specs: "98% Cotton", colors: ["Khaki", "Navy"], sizes: ["30W", "32W", "34W"], variants: ["Slim", "Straight"] },
+            { id: 29, name: "Leather Valet Tray", price: 35.00, category: "Lifestyle", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80", colorImages: { "Tan": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80", "Brown": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" }, description: "Snap-corner catchall tray organizer.", specs: "Collapsible corners", colors: ["Tan", "Brown"], sizes: ["Standard"], variants: ["Standard"] },
+            { id: 30, name: "Portable Power Bank 20k", price: 75.00, category: "Electronics", image: "https://images.unsplash.com/photo-1609592424104-93d39999812a?auto=format&fit=crop&w=600&q=80", colorImages: { "Black": "https://images.unsplash.com/photo-1609592424104-93d39999812a?auto=format&fit=crop&w=600&q=80", "Silver": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" }, description: "High-capacity dual USB-C fast charger.", specs: "20,000mAh, 65W PD", colors: ["Black", "Silver"], sizes: ["Standard"], variants: ["Standard", "Built-in Cables"] }
         ];
 
         products.push(...additionalProducts);
@@ -216,7 +216,7 @@
                     </div>
                 `;
             });
-    }
+        }
 
                 function filterProducts(category) {
             document.querySelectorAll('.category-btn').forEach(btn => {
@@ -226,9 +226,14 @@
             renderProducts(category);
         }
 
+        let currentActiveProduct = null;
+        let currentSelection = { color: null, size: null, variant: null };
+
         function showProductDetail(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
+            currentActiveProduct = product;
+            currentSelection = { color: product.colors[0], size: product.sizes[0], variant: product.variants[0] };
 
             document.getElementById('home-view').classList.add('hidden');
             document.getElementById('detail-view').classList.remove('hidden');
@@ -240,7 +245,7 @@
 
             document.getElementById('product-detail-content').innerHTML = `
                 <div class="w-full h-80 md:h-[450px] rounded-2xl overflow-hidden shadow-inner bg-gray-100">
-                    <img src="${product.image}" class="w-full h-full object-cover">
+                    <img id="main-product-img" src="${product.image}" class="w-full h-full object-cover transition-all duration-300">
                 </div>
                 <div class="flex flex-col justify-center">
                     <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">${product.category}</span>
@@ -248,7 +253,7 @@
                     <div class="text-2xl font-bold text-indigo-600 mb-4">$${product.price.toFixed(2)}</div>
                     <p class="text-gray-600 text-sm mb-6 leading-relaxed">${product.description}</p>
                     <div class="space-y-4 mb-6 border-t border-b border-gray-100 py-4">
-                        <div><span class="text-xs font-bold text-gray-500 uppercase block mb-2">Color:</span><div class="flex flex-wrap gap-2" id="color-selector">${colorHTML}</div></div>
+                        <div><span class="text-xs font-bold text-gray-500 uppercase block mb-2">Color (Updates Image):</span><div class="flex flex-wrap gap-2" id="color-selector">${colorHTML}</div></div>
                         <div><span class="text-xs font-bold text-gray-500 uppercase block mb-2">Size:</span><div class="flex flex-wrap gap-2" id="size-selector">${sizeHTML}</div></div>
                         <div><span class="text-xs font-bold text-gray-500 uppercase block mb-2">Variant:</span><div class="flex flex-wrap gap-2" id="variant-selector">${variantHTML}</div></div>
                     </div>
@@ -258,12 +263,20 @@
             renderRecommendations(product);
         }
 
-        let currentSelection = { color: null, size: null, variant: null };
+        // Handle option selections and dynamic color image swap
         function selectOption(type, value) {
             currentSelection[type] = value;
             document.querySelectorAll(`#${type}-selector button`).forEach(btn => {
                 btn.className = btn.innerText === value ? "px-3.5 py-1.5 rounded-lg text-xs font-semibold border bg-indigo-600 text-white border-indigo-600 transition" : "px-3.5 py-1.5 rounded-lg text-xs font-semibold border bg-white text-gray-700 border-gray-200 transition";
             });
+
+            // Dynamically swap main image when color changes
+            if (type === 'color' && currentActiveProduct && currentActiveProduct.colorImages && currentActiveProduct.colorImages[value]) {
+                const imgElement = document.getElementById('main-product-img');
+                if (imgElement) {
+                    imgElement.src = currentActiveProduct.colorImages[value];
+                }
+            }
         }
 
         function renderRecommendations(cur) {
@@ -288,13 +301,15 @@
 
         function addToCartQuick(id) {
             const p = products.find(x => x.id === id);
-            cart.push({ ...p, selectedColor: p.colors[0], selectedSize: p.sizes[0], selectedVariant: p.variants[0] });
+            cart.push({ ...p, selectedColor: p.colors[0], selectedSize: p.sizes[0], selectedVariant: p.variants[0], bagImage: p.image });
             updateCartUI(); toggleCart();
         }
 
         function addToCartCustomized(id) {
             const p = products.find(x => x.id === id);
-            cart.push({ ...p, selectedColor: currentSelection.color || p.colors[0], selectedSize: currentSelection.size || p.sizes[0], selectedVariant: currentSelection.variant || p.variants[0] });
+            const selectedColor = currentSelection.color || p.colors[0];
+            const customImg = (p.colorImages && p.colorImages[selectedColor]) ? p.colorImages[selectedColor] : p.image;
+            cart.push({ ...p, selectedColor: selectedColor, selectedSize: currentSelection.size || p.sizes[0], selectedVariant: currentSelection.variant || p.variants[0], bagImage: customImg });
             updateCartUI(); toggleCart();
         }
 
@@ -314,7 +329,7 @@
             itemsContainer.innerHTML = cart.map((item, idx) => {
                 subtotal += item.price;
                 return `<div class="flex items-center justify-between bg-gray-50 p-3 rounded-2xl">
-                    <img src="${item.image}" class="w-14 h-14 object-cover rounded-xl shadow-xs">
+                    <img src="${item.bagImage}" class="w-14 h-14 object-cover rounded-xl shadow-xs">
                     <div class="ml-3 flex-grow"><h4 class="text-xs font-semibold text-gray-800 line-clamp-1">${item.name}</h4><div class="text-[10px] text-gray-500">${item.selectedColor} | ${item.selectedSize}</div><div class="text-xs font-bold text-gray-900 mt-1">$${item.price.toFixed(2)}</div></div>
                     <button onclick="removeFromCart(${idx})" class="text-gray-400 hover:text-rose-500 p-2"><i class="fa-solid fa-trash text-xs"></i></button>
                 </div>`;
@@ -337,18 +352,26 @@
             input.value = ''; messages.scrollTop = messages.scrollHeight;
 
             setTimeout(() => {
-                let botReply = "I couldn't find that item. Try asking about headphones, watches, or shoes!";
+                let botReply = "I couldn't find an exact match for that. Try asking about 'shoes', 'sweater', 'headphones', 'watch', or 'backpack'!";
                 const lower = text.toLowerCase();
-                const matched = products.find(p => lower.includes(p.name.toLowerCase().split(' ')[0]) || lower.includes(p.category.toLowerCase()));
+                const queryWords = lower.split(/\s+/);
+
+                let matched = products.find(p => {
+                    const fullName = p.name.toLowerCase();
+                    const desc = p.description.toLowerCase();
+                    const cat = p.category.toLowerCase();
+                    return queryWords.some(word => word.length > 2 && (fullName.includes(word) || desc.includes(word) || cat.includes(word)));
+                });
 
                 if (matched) {
-                    botReply = `Found match: **${matched.name}** ($${matched.price.toFixed(2)}). <br><br><button onclick="showProductDetail(${matched.id}); toggleChatWindow();" class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">View & Buy</button>`;
-                } else if (lower.includes('shipping')) {
-                    botReply = "We offer fast 2-3 day worldwide shipping!";
-                } else if (lower.includes('discount')) {
-                    botReply = "Use code **PROMO10** for 10% off!";
+                    botReply = `Found a match: **${matched.name}** ($${matched.price.toFixed(2)}) under *${matched.category}*. <br><br><button onclick="showProductDetail(${matched.id}); toggleChatWindow();" class="bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs hover:bg-indigo-700 transition inline-flex items-center space-x-1"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>View & Buy Item</span></button>`;
+                } else if (lower.includes('shipping') || lower.includes('delivery')) {
+                    botReply = "We offer fast 2-3 day worldwide shipping with live tracking!";
+                } else if (lower.includes('discount') || lower.includes('promo') || lower.includes('code')) {
+                    botReply = "Use promo code **PROMO10** at checkout for 10% off your order!";
                 }
-                messages.innerHTML += `<div class="flex items-start space-x-2"><div class="bg-indigo-100 text-indigo-700 rounded-full w-7 h-7 flex items-center justify-center font-bold text-xs">AI</div><div class="bg-white p-3 rounded-2xl border border-gray-100 max-w-[85%] text-gray-700">${botReply}</div></div>`;
+
+                messages.innerHTML += `<div class="flex items-start space-x-2"><div class="bg-indigo-100 text-indigo-700 rounded-full w-7 h-7 flex items-center justify-center font-bold text-xs">AI</div><div class="bg-white p-3 rounded-2xl border border-gray-100 max-w-[85%] text-gray-700 leading-relaxed">${botReply}</div></div>`;
                 messages.scrollTop = messages.scrollHeight;
             }, 500);
         }
